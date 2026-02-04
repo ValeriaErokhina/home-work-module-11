@@ -1,0 +1,67 @@
+//функция
+function repeatWord(word, count) {
+  let result = '';
+
+  for (let i = 1; i <= count; i++) {
+    result += `${word}${i}`;
+    if (i !== count) {
+      result += ', ';
+    }
+  }
+
+  console.log(result);
+}
+
+//тест-кейсы
+//успешные кейсы
+repeatWord('слово', 3);
+слово1, слово2, слово3
+
+repeatWord('test', 2);
+test1, test2
+
+repeatWord('', 4)
+ 1, 2, 3, 4
+
+//неуспешные кейсы
+repeatWord('слово', 0);
+ничего не выводится, функция не выполнится
+
+repeatWord('слово', -2);
+ничего не выводится, функция не выполнится
+
+//юнит-тесты
+describe('repeatWord', () => {
+  let consoleSpy;
+
+  beforeEach(() => {
+    consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    consoleSpy.mockRestore();
+  });
+
+  test('корректно повторяет слово заданное количество раз', () => {
+    repeatWord('test', 3);
+    expect(consoleSpy).toHaveBeenCalledWith('test1, test2, test3');
+  });
+
+  test('работает с count = 1', () => {
+    repeatWord('hello', 1);
+    expect(consoleSpy).toHaveBeenCalledWith('hello1');
+  });
+
+  test('не выводит ничего при count = 0', () => {
+    repeatWord('word', 0);
+    expect(consoleSpy).toHaveBeenCalledWith('');
+  });
+
+  test('работает с пустой строкой', () => {
+    repeatWord('', 2);
+    expect(consoleSpy).toHaveBeenCalledWith('1, 2');
+  });
+});
+
+repeatWord('слово', '3');
+ничего не выводится, функция не выполнится
